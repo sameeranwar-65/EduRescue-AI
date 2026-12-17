@@ -8,6 +8,10 @@ __pycache__/
 *.py[cod]
 *.pyo
 
+# Virtual environments
+.venv/
+venv/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

@@ -129,7 +129,7 @@ def main():
     port = int(os.environ.get("PORT", "3000") or "3000")
     handler = functools.partial(EduRescueHandler, directory=ROOT_DIR)
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        url = f"http://127.0.0.1:{port}/"
+        url = f"http://edurescue-ai.localhost:{port}/"
         cfg = get_gemini_config()
         mode_label = f"Gemini Live ({cfg['model']})" if cfg["configured"] else "Offline Fallback (GEMINI_API_KEY not set)"
         print(f"EduRescue AI running at {url} | Mode: {mode_label}")

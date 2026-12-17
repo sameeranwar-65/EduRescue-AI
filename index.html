@@ -3,47 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+  <meta name="description" content="EduRescue AI helps students understand difficult topics, practice smarter, and plan focused study sessions.">
   <title>EduRescue AI — Turn Confusion Into Clarity</title>
 
-  <!-- Google Stitch Tailwind CDN & Exact Design Tokens -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="./src/styles/tailwind-config.js"></script>
-
-  <!-- Google Fonts & Material Symbols (Preserved from Stitch) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-  <!-- Stitch Motion & Icon Styles -->
-  <link rel="stylesheet" href="./src/styles/stitch.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./src/styles/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./style.css?v=1">
 
-  <!-- React 18 & Babel JSX Runtime (Zero-install browser build) -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script defer src="./src/data/knowledgeBase.js"></script>
+  <script defer src="./src/services/aiService.js"></script>
+  <script defer src="./script.js?v=2"></script>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-  <div id="root"></div>
-
-  <!-- Data, AI Service & Persistent Store -->
-  <script src="./src/data/knowledgeBase.js"></script>
-  <script src="./src/services/aiService.js"></script>
-  <script src="./src/hooks/usePersistentState.js"></script>
-
-  <!-- Reusable Stitch UI React Components -->
-  <script type="text/babel" src="./src/components/Navbar.jsx"></script>
-  <script type="text/babel" src="./src/components/Footer.jsx"></script>
-  <script type="text/babel" src="./src/components/Modals.jsx"></script>
-  <script type="text/babel" src="./src/components/LandingSection.jsx"></script>
-  <script type="text/babel" src="./src/components/TopicExplainer.jsx"></script>
-  <script type="text/babel" src="./src/components/PracticeQuiz.jsx"></script>
-  <script type="text/babel" src="./src/components/StudyPlanner.jsx"></script>
-  <script type="text/babel" src="./src/components/AITutorChat.jsx"></script>
-  <script type="text/babel" src="./src/components/LearningProgress.jsx"></script>
-  <script type="text/babel" src="./src/components/DashboardWorkspace.jsx"></script>
-
-  <!-- Root Entry Point -->
-  <script type="text/babel" src="./src/App.jsx"></script>
+  <div id="app"></div>
+  <div id="modal-root"></div>
 </body>
 </html>

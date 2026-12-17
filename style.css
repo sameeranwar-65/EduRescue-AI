@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light;
+  --color-primary: #7c3aed;
+  --color-primary-dark: #4c1d95;
+  --color-navy: #111827;
+  --color-surface: #f8fafc;
+  --color-surface-low: #f1f5f9;
+  --color-outline: #e2e8f0;
+  --color-muted: #64748b;
+  --color-success: #12853d;
+  --color-error: #ba1a1a;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-surface);
+  color: #1e293b;
+  font-family: "Instrument Sans", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-ai-pulse {
+  animation: shimmerPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.chat-feed {
+  min-height: 22rem;
+  max-height: 30rem;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.chat-message {
+  overflow-wrap: anywhere;
+}
+
+.app-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  max-width: min(32rem, calc(100vw - 2rem));
+  border: 1px solid var(--color-outline);
+  border-radius: 0.75rem;
+  background: white;
+  padding: 0.9rem 1rem;
+  color: var(--color-navy);
+  box-shadow: 0 12px 32px rgb(15 23 42 / 14%);
+  animation: fadeSlideUp 180ms ease-out;
+}
+
+.app-toast[data-kind="error"] {
+  border-color: rgb(186 26 26 / 35%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
