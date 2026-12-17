@@ -1,0 +1,13 @@
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
