@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"]
+DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-preview"]
 VALID_DIFFICULTIES = {"Beginner", "Intermediate", "Advanced"}
 VALID_MODES = {"Direct", "Socratic"}
 
@@ -55,11 +55,11 @@ def get_gemini_config():
         or os.environ.get("GOOGLE_API_KEY")
         or ""
     ).strip()
-    preferred_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    preferred_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     return {
         "configured": bool(api_key),
         "api_key": api_key,
-        "model": preferred_model or "gemini-2.5-flash",
+        "model": preferred_model or "gemini-3.5-flash-lite",
     }
 
 
