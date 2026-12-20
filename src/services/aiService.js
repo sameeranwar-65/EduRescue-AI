@@ -76,6 +76,7 @@
         example: base.example,
         takeaways: base.takeaways,
         examTip: base.examTip,
+        codeExample: null,
         source: 'fallback',
         fallbackReason: fallbackReason || null,
         errorCode: errorCode || null,
@@ -113,6 +114,7 @@
         `Connect ${cleanTopic} back to foundational ${subject} rules when checking exam answers.`,
       ],
       examTip: `Double-check units, assumptions, and boundary conditions whenever ${cleanTopic} appears in a multi-step question.`,
+      codeExample: null,
       source: 'fallback',
       fallbackReason: fallbackReason || null,
       errorCode: errorCode || null,
@@ -169,7 +171,9 @@
   function buildLocalTutorReply({ subject, topic, mode, message, fallbackReason, errorCode }) {
     const q = (message || '').toLowerCase();
     let reply = '';
-    if (mode === 'Socratic') {
+    if (/\b(code|program|script|implement|function|class)\b/.test(q)) {
+      reply = 'I can only generate new programming code while the live Gemini API is available. Reconnect the live API and ask again with your preferred language, such as Python or JavaScript.';
+    } else if (mode === 'Socratic') {
       reply = `Great question in ${subject}! Before I reveal the full answer about "${topic}", think about the smallest possible case—what happens right at the boundary condition?`;
     } else if (q.includes('analogy')) {
       reply = `Think of ${topic} in ${subject} like bookmarking solved steps on a sticky note: once you derive a piece once, you reuse it immediately instead of rebuilding from scratch.`;

@@ -111,6 +111,7 @@
       example: base.example,
       takeaways: base.takeaways,
       examTip: base.examTip,
+      codeExample: null,
       source: 'fallback',
     };
   }
@@ -378,7 +379,7 @@
       <div class="flex flex-col gap-gutter-lg animate-fade-up">
         <div class="flex flex-col gap-gutter-xs">
           <div class="flex flex-wrap items-center gap-gutter-sm"><h3 class="font-headline text-headline-md text-primary-navy">AI Topic Explainer</h3>${sourceBadge(explanation.source, explanation.model)}</div>
-          <p class="font-body text-body-md text-on-surface-variant">Enter a topic to create a clear explanation, practice quiz, and focused study plan.</p>
+          <p class="font-body text-body-md text-on-surface-variant">Enter a topic to create a clear explanation, practice quiz, and focused study plan. You can also request programming code in your preferred language.</p>
         </div>
         <form data-form="generate-all" class="rounded-xl bg-surface border border-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
@@ -417,6 +418,7 @@
           <section class="rounded-lg bg-primary-container/40 border border-primary/20 p-4"><h4 class="font-headline text-title-md text-primary-navy mb-2">Real-Life Example</h4><p class="font-body text-body-sm text-on-surface">${escapeHtml(explanation.example)}</p></section>
           <section class="rounded-lg bg-surface border border-outline-variant p-4"><h4 class="font-headline text-title-md text-primary-navy mb-2">Key Takeaways</h4><ul class="list-disc list-inside flex flex-col gap-1">${(explanation.takeaways || []).map((item) => `<li class="font-body text-body-sm text-on-surface">${escapeHtml(item)}</li>`).join('')}</ul><p class="font-body text-body-sm text-on-surface mt-3"><strong>Exam Tip:</strong> ${escapeHtml(explanation.examTip)}</p></section>
         </div>
+        ${explanation.codeExample ? `<section class="rounded-lg bg-surface border border-outline-variant p-4"><div class="flex items-center justify-between gap-2 mb-3"><h4 class="font-headline text-title-md text-primary-navy">Requested Programming Code</h4><span class="font-mono text-mono-sm text-on-surface-variant">${escapeHtml(explanation.codeExample.language || 'Code')}</span></div><pre class="overflow-x-auto rounded-md bg-slate-950 p-4 text-sm text-slate-50"><code>${escapeHtml(explanation.codeExample.code)}</code></pre>${explanation.codeExample.explanation ? `<p class="font-body text-body-sm text-on-surface-variant mt-3">${escapeHtml(explanation.codeExample.explanation)}</p>` : ''}</section>` : ''}
       </article>`;
   }
 
@@ -556,13 +558,29 @@
   function renderTutor() {
     return `
       <div class="flex flex-col gap-gutter-lg animate-fade-up">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md border-b border-outline-variant pb-5"><div><h3 class="font-headline text-headline-md text-primary-navy">Interactive AI Tutor Chat</h3><p class="font-body text-body-md text-on-surface-variant">Ask about a tough concept or request an explanation, analogy, or step-by-step trace.</p></div><div class="flex flex-wrap items-center gap-gutter-sm"><select id="tutor-subject" aria-label="Select subject" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-label text-label-md">${subjectOptions(state.app.subject)}</select><div role="radiogroup" aria-label="Tutor mode" class="inline-flex items-center p-1 rounded-md bg-surface-container-low border border-outline-variant">${['Direct', 'Socratic'].map((mode) => `<button type="button" data-action="tutor-mode" data-mode="${mode}" class="px-3 py-1.5 rounded-sm font-label text-label-md ${state.tutorMode === mode ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface'}">${mode}</button>`).join('')}</div></div></div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md border-b border-outline-variant pb-5"><div><h3 class="font-headline text-headline-md text-primary-navy">Interactive AI Tutor Chat</h3><p class="font-body text-body-md text-on-surface-variant">Ask about a tough concept, request a step-by-step trace, or ask for code in any programming language.</p></div><div class="flex flex-wrap items-center gap-gutter-sm"><select id="tutor-subject" aria-label="Select subject" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-label text-label-md">${subjectOptions(state.app.subject)}</select><div role="radiogroup" aria-label="Tutor mode" class="inline-flex items-center p-1 rounded-md bg-surface-container-low border border-outline-variant">${['Direct', 'Socratic'].map((mode) => `<button type="button" data-action="tutor-mode" data-mode="${mode}" class="px-3 py-1.5 rounded-sm font-label text-label-md ${state.tutorMode === mode ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface'}">${mode}</button>`).join('')}</div></div></div>
         <div class="rounded-lg bg-surface border border-outline-variant px-4 py-3 flex flex-wrap items-center justify-between gap-2"><span class="font-body text-body-sm text-on-surface"><strong>Active Context:</strong> ${escapeHtml(state.app.subject)} · ${escapeHtml(state.app.topic)}</span><button type="button" data-action="tutor-reset" class="font-label text-label-md text-on-surface-variant hover:text-primary">Reset Thread</button></div>
         ${state.tutorNotice ? `<div role="alert" class="rounded-lg border border-outline-variant bg-surface-container-low px-4 py-2.5 font-body text-body-sm">${escapeHtml(state.tutorNotice)}</div>` : ''}
-        <div id="chat-feed" class="chat-feed rounded-xl bg-surface border border-outline-variant p-5 flex flex-col gap-gutter-md">${state.tutorMessages.map((message) => message.role === 'user' ? `<div class="chat-message self-end max-w-xl rounded-xl rounded-tr-sm bg-secondary text-on-secondary p-4 shadow-sm"><p class="font-body text-body-md">${escapeHtml(message.text)}</p></div>` : `<div class="chat-message flex items-start gap-gutter-sm max-w-2xl"><span class="w-8 h-8 rounded-full bg-gradient-to-br from-purple to-blue-deep text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span></span><div class="rounded-xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant p-4 shadow-sm flex flex-col gap-gutter-xs"><div class="flex flex-wrap items-center gap-2"><span class="font-label text-label-sm text-primary">${escapeHtml(message.label || 'EduRescue Tutor')}</span>${sourceBadge(message.source || 'fallback', message.model)}</div><p class="font-body text-body-md text-on-surface">${escapeHtml(message.text)}</p></div></div>`).join('')}${state.tutorBusy ? '<p class="font-body text-body-sm text-primary animate-ai-pulse">EduRescue Tutor is thinking...</p>' : ''}</div>
+        <div id="chat-feed" class="chat-feed rounded-xl bg-surface border border-outline-variant p-5 flex flex-col gap-gutter-md">${state.tutorMessages.map((message) => message.role === 'user' ? `<div class="chat-message self-end max-w-xl rounded-xl rounded-tr-sm bg-secondary text-on-secondary p-4 shadow-sm"><p class="font-body text-body-md">${escapeHtml(message.text)}</p></div>` : `<div class="chat-message flex items-start gap-gutter-sm max-w-2xl"><span class="w-8 h-8 rounded-full bg-gradient-to-br from-purple to-blue-deep text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span></span><div class="rounded-xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant p-4 shadow-sm flex flex-col gap-gutter-xs"><div class="flex flex-wrap items-center gap-2"><span class="font-label text-label-sm text-primary">${escapeHtml(message.label || 'EduRescue Tutor')}</span>${sourceBadge(message.source || 'fallback', message.model)}</div><div class="font-body text-body-md text-on-surface whitespace-pre-wrap break-words">${renderTutorText(message.text)}</div></div></div>`).join('')}${state.tutorBusy ? '<p class="font-body text-body-sm text-primary animate-ai-pulse">EduRescue Tutor is thinking...</p>' : ''}</div>
         <div class="flex flex-wrap items-center gap-gutter-sm"><span class="font-label text-label-sm text-on-surface-variant">Quick prompts:</span>${['Give me a real-life analogy', 'Show a step-by-step trace', 'Test me with a quick question'].map((prompt) => `<button type="button" data-action="tutor-prompt" data-prompt="${escapeHtml(prompt)}" class="px-3 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">${escapeHtml(prompt)}</button>`).join('')}</div>
-        <form data-form="tutor" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm"><input id="tutor-input" name="message" type="text" required maxlength="1000" placeholder="Ask a follow-up question or paste a problem..." class="flex-1 rounded-md border border-outline-variant bg-surface px-4 py-3 font-body text-body-md"><button type="submit" ${state.tutorBusy ? 'disabled' : ''} class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-gradient-to-r from-purple to-blue-deep text-on-primary font-label text-label-lg disabled:opacity-60">Ask Tutor <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span></button></form>
+        <form data-form="tutor" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm"><input id="tutor-input" name="message" type="text" required maxlength="1000" placeholder="Ask a question or request code (e.g. write a Python program)..." class="flex-1 rounded-md border border-outline-variant bg-surface px-4 py-3 font-body text-body-md"><button type="submit" ${state.tutorBusy ? 'disabled' : ''} class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-gradient-to-r from-purple to-blue-deep text-on-primary font-label text-label-lg disabled:opacity-60">Ask Tutor <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span></button></form>
       </div>`;
+  }
+
+  function renderTutorText(text) {
+    const parts = escapeHtml(text).split(/```([a-zA-Z0-9_+#.-]*)\r?\n([\s\S]*?)```/g);
+    const rendered = [];
+    for (let i = 0; i < parts.length; i += 3) {
+      if (parts[i].trim()) {
+        rendered.push(`<p class="whitespace-pre-wrap">${parts[i]}</p>`);
+      }
+      if (i + 2 < parts.length) {
+        const language = parts[i + 1] ? `<span class="mb-2 block font-mono text-xs text-slate-300">${parts[i + 1]}</span>` : '';
+        const code = parts[i + 2].replace(/^\r?\n|\r?\n$/g, '');
+        rendered.push(`<pre class="overflow-x-auto rounded-md bg-slate-950 p-4 text-sm text-slate-50">${language}<code>${code}</code></pre>`);
+      }
+    }
+    return rendered.join('');
   }
 
   function renderModals() {
