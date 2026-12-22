@@ -1,3 +1,4 @@
+
 """
 EduRescue AI Backend & Static Application Server (Python 3 stdlib, zero external dependencies).
 Serves the frontend and provides secure server-side Gemini API endpoints (/api/*).
@@ -7,6 +8,7 @@ import functools
 import http.server
 import json
 import os
+import socket
 import socketserver
 import sys
 import webbrowser
@@ -129,10 +131,26 @@ def main():
     port = int(os.environ.get("PORT", "3000") or "3000")
     handler = functools.partial(EduRescueHandler, directory=ROOT_DIR)
     with ThreadingHTTPServer(("0.0.0.0", port), handler) as httpd:
-        url = f"http://edurescue-ai.localhost:{port}/"
+        local_url = f"http://localhost:{port}/"
+        external_url = os.environ.get("RENDER_EXTERNAL_URL")
+        public_url = os.environ.get("PUBLIC_URL")
+        lan_url = None
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+                probe.connect(("8.8.8.8", 80))
+                lan_ip = probe.getsockname()[0]
+            if lan_ip and not lan_ip.startswith("127."):
+                lan_url = f"http://{lan_ip}:{port}/"
+        except OSError:
+            pass
+
+        url = external_url or public_url or local_url
         cfg = get_gemini_config()
         mode_label = f"Gemini Live ({cfg['model']})" if cfg["configured"] else "Offline Fallback (GEMINI_API_KEY not set)"
         print(f"EduRescue AI running at {url} | Mode: {mode_label}")
+        print(f"Local link: {local_url}")
+        if lan_url:
+            print(f"Same Wi-Fi/device link: {lan_url}")
         print("Press Ctrl+C to stop the server.")
         if "--no-browser" not in sys.argv:
             try:
